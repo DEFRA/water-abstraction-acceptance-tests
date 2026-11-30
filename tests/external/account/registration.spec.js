@@ -4,7 +4,7 @@ import { password } from '../../support/default-values.js'
 import { expect, test } from '../../support/fixtures.js'
 import { extractNotificationLink } from '../../support/helpers/notification.helpers.js'
 
-test.describe('User registration (external)', () => {
+test.describe('Create an account (external)', () => {
   let user
 
   test.beforeAll(async ({ world }) => {
@@ -13,7 +13,7 @@ test.describe('User registration (external)', () => {
     user = scenario.user
   })
 
-  test('can register a new user', async ({ page, externalUrl, lastNotification }) => {
+  test('can create an account', async ({ page, externalUrl, lastNotification }) => {
     const userEmail = generateExternalEmailAddress()
 
     await page.goto(`${externalUrl}/ext/users/register`)
@@ -78,5 +78,46 @@ test.describe('User registration (external)', () => {
     await page.getByRole('button', { name: 'Sign in' }).click()
 
     await expect(page.locator('h1')).toContainText('Add your licences to the service')
+  })
+
+  test('sends the user back to enter their email address when the create password link has expired', async ({
+    page,
+    externalUrl,
+    lastNotification
+  }) => {
+    const userEmail = generateExternalEmailAddress()
+
+    await page.goto(`${externalUrl}/ext/users/register`)
+
+    await expect(page.locator('h1')).toContainText('Create an account to manage your water abstraction licence online')
+    await page.getByRole('button', { name: 'Create account' }).click()
+
+    await expect(page.locator('h1')).toContainText('Create an account')
+    await page.locator('#email').fill(userEmail)
+    await page.getByRole('button', { name: 'Continue' }).click()
+
+    await expect(page.locator('h1')).toContainText('Confirm your email address')
+
+    const body = await lastNotification(userEmail)
+    const expiredLink = extractNotificationLink(body, 'link', externalUrl)
+
+    await page.goto(`${externalUrl}/ext/users/register`)
+
+    await expect(page.locator('h1')).toContainText('Create an account to manage your water abstraction licence online')
+    await page.getByRole('button', { name: 'Create account' }).click()
+
+    await expect(page.locator('h1')).toContainText('Create an account')
+    await page.locator('#email').fill(userEmail)
+    await page.getByRole('button', { name: 'Continue' }).click()
+
+    await expect(page.locator('h1')).toContainText('Confirm your email address')
+
+    await page.goto(expiredLink)
+
+    await expect(page.locator('h1')).toContainText('Create an account')
+    await page.locator('#email').fill(userEmail)
+    await page.getByRole('button', { name: 'Continue' }).click()
+
+    await expect(page.locator('h1')).toContainText('Confirm your email address')
   })
 })
