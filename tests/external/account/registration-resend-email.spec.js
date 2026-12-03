@@ -28,7 +28,7 @@ test.describe('Create an account and ask for another email (external)', () => {
     await expect(page.locator('h1')).toContainText('Confirm your email address')
     await page.getByRole('link', { name: 'I have not received the email' }).click()
 
-    await expect(page.locator('h1')).toContainText('Ask for another email')
+    await expect(page.locator('h1')).toContainText('Your email address')
     await page.locator('#email').fill(userEmail)
     await page.getByRole('button', { name: 'Continue' }).click()
 
