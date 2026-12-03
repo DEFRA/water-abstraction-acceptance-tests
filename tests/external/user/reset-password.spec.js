@@ -11,43 +11,35 @@ test.describe('Reset password journey (external)', () => {
     user = scenario.user
   })
 
-  test('displays the change password page when the link in the email is clicked and automatically logs in when the password is changed', async ({
+  test('sends a link to change the password and lets the user sign in with the new password', async ({
     page,
     externalUrl,
     lastNotification
   }) => {
     const newPassword = `${password}1234`
 
-    // Navigate to the reset your password page
-    await page.goto(`${externalUrl}/reset_password`)
+    await page.goto(`${externalUrl}/ext/users/reset-password/email`)
 
-    // Test setting a valid email address
-    await page.locator('input#email').fill(user.username)
-    await page.locator('button.govuk-button.govuk-button--start').click()
-    await expect(page.locator('.govuk-heading-l')).toContainText('Check your email')
+    await expect(page.locator('h1')).toContainText('Reset your password')
+    await page.locator('#email').fill(user.username)
+    await page.getByRole('button', { name: 'Continue' }).click()
 
-    // Get last email, extract link and follow it
+    await expect(page.locator('h1')).toContainText('Check your email')
+
     const body = await lastNotification(user.username)
-    const link = extractNotificationLink(body, 'reset_url', externalUrl)
 
-    await page.goto(link)
+    await page.goto(extractNotificationLink(body, 'reset_url', externalUrl))
 
-    await expect(page.getByText('Change your password')).toBeVisible()
-    await expect(page.getByText('Enter a new password')).toBeVisible()
-    await expect(page.getByText('Confirm your password')).toBeVisible()
-
-    // Enter a password and confirm
+    await expect(page.locator('h1')).toContainText('Change your password')
     await page.locator('#password').fill(newPassword)
     await page.locator('#confirmPassword').fill(newPassword)
-    await page.locator('button.govuk-button').click()
+    await page.getByRole('button', { name: 'Set password' }).click()
 
-    // Log in using the updated credentials to confirm the password has been updated
+    await expect(page.locator('h1')).toContainText('Sign in')
     await page.locator('#email').fill(user.username)
     await page.locator('#password').fill(newPassword)
-    await page.locator('button.govuk-button').click()
+    await page.getByRole('button', { name: 'Sign in' }).click()
 
-    // Assert that the user is logged in and on the dashboard page
-    await expect(page.getByText('View licences')).toHaveAttribute('href', '/licences')
-    await expect(page.locator('.govuk-heading-l')).toContainText('Add your licences to the service')
+    await expect(page.locator('h1')).toContainText('Add your licences to the service')
   })
 })
