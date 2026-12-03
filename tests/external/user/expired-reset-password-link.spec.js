@@ -13,7 +13,7 @@ test.describe('Expired reset password link (external)', () => {
     page,
     externalUrl
   }) => {
-    await page.goto(`${externalUrl}/ext/users/reset-password/create-password/setup/${user.resetGuid}`)
+    await page.goto(`${externalUrl}/ext/users/reset-password/change-password/setup/${user.resetGuid}`)
 
     await expect(page.locator('h1')).toContainText('Reset your password')
     await expect(page.locator('.govuk-notification-banner__heading')).toContainText(
