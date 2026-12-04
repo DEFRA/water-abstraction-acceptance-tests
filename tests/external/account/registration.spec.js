@@ -80,7 +80,7 @@ test.describe('Create an account (external)', () => {
     await expect(page.locator('h1')).toContainText('Add your licences to the service')
   })
 
-  test('sends the user back to enter their email address when the create password link has expired', async ({
+  test('sends the user back to enter their email address when a newer link has been sent', async ({
     page,
     externalUrl,
     lastNotification
@@ -99,7 +99,7 @@ test.describe('Create an account (external)', () => {
     await expect(page.locator('h1')).toContainText('Confirm your email address')
 
     const body = await lastNotification(userEmail)
-    const expiredLink = extractNotificationLink(body, 'link', externalUrl)
+    const replacedLink = extractNotificationLink(body, 'link', externalUrl)
 
     await page.goto(`${externalUrl}/ext/users/register`)
 
@@ -112,7 +112,7 @@ test.describe('Create an account (external)', () => {
 
     await expect(page.locator('h1')).toContainText('Confirm your email address')
 
-    await page.goto(expiredLink)
+    await page.goto(replacedLink)
 
     await expect(page.locator('h1')).toContainText('Create an account')
     await page.locator('#email').fill(userEmail)
