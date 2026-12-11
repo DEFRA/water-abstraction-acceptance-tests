@@ -4,7 +4,7 @@
  * @module Config
  */
 
-import dotenv from 'dotenv'
+import dotenv from 'water-abstraction-engine/wrappers/dotenv.wrapper.js'
 
 // The app runs with TZ=UTC. Calculated dates (see calculated-dates.helpers.js) are built using the
 // water-abstraction-engine's date functions, which use local time, so we need to match the app's timezone to avoid

@@ -38,7 +38,7 @@ npm ci
 
 The tests run against your local instance of the service, so most configuration (base URLs, the default test password) is fixed in [tests/config.js](/tests/config.js).
 
-The only things that vary are a couple of secrets the tests need but which shouldn't be committed: a JWT token and the Notify callback token. These are read from environment variables loaded from a `.env` file at the root of the project using [dotenv](https://www.npmjs.com/package/dotenv).
+The only things that vary are a couple of secrets the tests need but which shouldn't be committed: a JWT token and the Notify callback token. These are read from environment variables loaded from a `.env` file at the root of the project using [dotenv](https://www.npmjs.com/package/dotenv), provided via the [water-abstraction-engine](https://github.com/DEFRA/water-abstraction-engine) dotenv wrapper (`water-abstraction-engine/wrappers/dotenv.wrapper.js`) so its version is maintained in one place.
 
 Copy [.env.example](/.env.example) to `.env` and fill in the values. `.env` is gitignored, so it's safe to keep your real credentials in it.
 
