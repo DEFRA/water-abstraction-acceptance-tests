@@ -44,7 +44,7 @@ test.describe('Attempt to remove a tag from a monitoring station (internal)', ()
 
     // Confirm we are on the confirm tag removal page
     await expect(page.locator('.govuk-caption-l')).toHaveText(`Licence ${licence.licenceRef}`)
-    await expect(page.locator('.govuk-heading-l')).toHaveText('You’re about to remove the tag for this licence')
+    await expect(page.locator('.govuk-heading-l')).toHaveText("You're about to remove the tag for this licence")
     await expect(page.locator('.govuk-heading-m')).toHaveText('Hands off flow threshold')
     await expect(page.locator('.govuk-warning-text__text')).toContainText(
       'You will not be able to send a water abstraction alert for the licence at this restriction type and threshold.'
