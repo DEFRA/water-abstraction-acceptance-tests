@@ -33,7 +33,7 @@
     "eslint-plugin-jsdoc": "^63.1.0",
     "eslint-plugin-prettier": "^5.2.1",
     "globals": "^14.0.0",
-    "neostandard": "^0.12.0",
+    "neostandard": "^0.14.2",
     "prettier": "3.3.3"
   },
   "allowScripts": {
