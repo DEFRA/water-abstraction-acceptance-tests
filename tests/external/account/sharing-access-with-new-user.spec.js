@@ -4,7 +4,7 @@ import { password } from '../../support/default-values.js'
 import { expect, test } from '../../support/fixtures.js'
 import { extractNotificationLink } from '../../support/helpers/notification.helpers.js'
 
-test.describe('Sharing licence access with a new user (external)', () => {
+test.describe('Sharing licence access with a new user (external)', { tag: '@legacy' }, () => {
   let firstUser
   let licence
 
