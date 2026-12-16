@@ -16,6 +16,8 @@ import returnSubmissionLinesData from '../data/return-submission-lines.data.js'
  *
  * @param {object} returnLog - the return log the submission is for
  * @param {number} totalVolume - the total volume to record across the submission lines
+ *
+ * @returns {object} the `returnSubmission` and `returnSubmissionLines` records
  */
 export default function (returnLog, totalVolume) {
   const returnSubmission = returnSubmissionData(returnLog)

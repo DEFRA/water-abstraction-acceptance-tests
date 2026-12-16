@@ -23,6 +23,8 @@ import { determineReturnCycleStartDate, formatDateToIso, previousPeriod, today }
  * licence document, licence document header, licence document role, licence version, and a licence version purpose
  * and point — the minimum valid data a licence needs to exist.
  *
+ * @returns {object} the licence holder `company` and `address`, the `point`, the licence records, and the
+ * `licenceVersionPurpose` and `licenceVersionPurposePoint`
  */
 export default function () {
   const company = _company()
