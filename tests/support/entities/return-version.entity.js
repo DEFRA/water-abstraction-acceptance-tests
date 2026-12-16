@@ -16,6 +16,9 @@ import returnVersionData from '../data/return-version.data.js'
  * @param {object} licence - the licence the return version is for
  * @param {object} licenceVersionPurpose - the licence version purpose the return requirement is for
  * @param {object} point - the point the return requirement is for
+ *
+ * @returns {object} the `returnVersion`, `returnRequirement`, `returnRequirementPoint`, and `returnRequirementPurpose`
+ * records
  */
 export default function (licence, licenceVersionPurpose, point) {
   const returnVersion = returnVersionData(licence)

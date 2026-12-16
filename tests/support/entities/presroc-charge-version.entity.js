@@ -23,6 +23,8 @@ import chargeVersionData from '../data/charge-version.data.js'
  * @param {object} address - the address linked to the charge version's billing account
  * @param {object} licence - the licence the charge version is for
  * @param {object} licenceVersionPurpose - the licence version purpose the charge reference is for
+ *
+ * @returns {object} the billing account entity records plus the `chargeVersion` and `chargeReference`
  */
 export default function (company, address, licence, licenceVersionPurpose) {
   const billingAccountEntity = buildBillingAccountEntity(company, address)

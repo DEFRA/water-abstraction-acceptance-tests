@@ -25,6 +25,8 @@ const netAmount = 6600
  *
  * @param {object} licenceEntity - the licence entity the bill run's charge version and bill are for
  * @param {object} dates - the billing period dates; `dates.endDate` sets the bill run's financial year ending
+ *
+ * @returns {object} the charge version entity records plus the `billRun`, `bill`, `billLicence`, and `transaction`
  */
 export default function (licenceEntity, dates) {
   const chargeVersionEntity = buildChargeVersionEntity(

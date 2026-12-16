@@ -13,6 +13,8 @@ import billingAccountData from '../data/billing-account.data.js'
  *
  * @param {object} company - the company the billing account belongs to
  * @param {object} address - the address linked to the billing account
+ *
+ * @returns {object} the `billingAccount` and `billingAccountAddress` records
  */
 export default function (company, address) {
   const billingAccount = billingAccountData(company)
