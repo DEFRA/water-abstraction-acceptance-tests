@@ -59,6 +59,8 @@ import TransactionHelper from 'water-abstraction-engine/test/helpers/transaction
 import UserGroupHelper from 'water-abstraction-engine/test/helpers/user-group.helper.js'
 import UserHelper from 'water-abstraction-engine/test/helpers/user.helper.js'
 import UserRoleHelper from 'water-abstraction-engine/test/helpers/user-role.helper.js'
+import UserVerificationDocumentHelper from 'water-abstraction-engine/test/helpers/user-verification-document.helper.js'
+import UserVerificationHelper from 'water-abstraction-engine/test/helpers/user-verification.helper.js'
 import WorkflowHelper from 'water-abstraction-engine/test/helpers/workflow.helper.js'
 import { db } from 'water-abstraction-engine/db/db.js'
 
@@ -177,6 +179,8 @@ const LOAD_HELPERS = {
   transactions: { helper: TransactionHelper },
   userGroups: { helper: UserGroupHelper },
   userRoles: { helper: UserRoleHelper },
+  userVerificationDocuments: { helper: UserVerificationDocumentHelper },
+  userVerifications: { helper: UserVerificationHelper },
   users: { helper: UserHelper },
   workflows: { helper: WorkflowHelper }
 }

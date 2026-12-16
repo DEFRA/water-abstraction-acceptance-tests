@@ -2,7 +2,7 @@ import { generateExternalEmailAddress } from 'water-abstraction-engine/test/gene
 
 import { expect, test } from '../../support/fixtures.js'
 
-test.describe('Change user email address (external)', () => {
+test.describe('Change user email address (external)', { tag: '@legacy' }, () => {
   let user
 
   test.beforeAll(async ({ world }) => {
